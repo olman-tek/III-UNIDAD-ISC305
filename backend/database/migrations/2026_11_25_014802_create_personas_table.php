@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('dni', 13)->unique();
             $table->string('nombre', 100);
-            $table->date('fecha_nacimiento');
+            $table->string('fecha_nacimiento');
             $table->timestamps();
         });
     }
