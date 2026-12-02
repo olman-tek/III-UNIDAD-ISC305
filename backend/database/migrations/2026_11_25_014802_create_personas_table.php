@@ -12,8 +12,12 @@ return new class extends Migration
             $table->id();
             $table->string('dni', 13)->unique();
             $table->string('nombre', 100);
-            $table->string('fecha_nacimiento');
+            $table->date('fecha_nacimiento');
+            $table->integer('created_by');
+            $table->integer('deleted_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
