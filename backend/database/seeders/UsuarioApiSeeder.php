@@ -18,5 +18,14 @@ class UsuarioApiSeeder extends Seeder
                 'password' => Hash::make('12345678'),
             ]
         );
+
+        User::updateOrCreate(
+            ['email' => 'usuario2@clase.test'],
+            [
+                'name' => 'Usuario dos de practica',
+                'username' => 'usuario2',
+                'password' => Hash::make('12345678'),
+            ]
+        );
     }
 }

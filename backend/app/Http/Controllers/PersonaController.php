@@ -64,12 +64,25 @@ class PersonaController extends Controller
             $persona = Persona::lockForUpdate()->findOrFail($id);
             $persona->delete();
         });
+
         return response()->noContent();
     }
 
-    
+    public function papelera()
+    {
+        return Persona::onlyTrashed()
+            ->orderBy('id')->paginate(10);
+    }
 
+    public function restaurar($id)
+    {
+        $persona = DB::transaction(function () use ($id) {
+            $registro = Persona::onlyTrashed()
+                ->lockForUpdate()->findOrFail($id);
+            $registro->restore();
+            return $registro;
+        });
 
-
-
+        return response()->json($persona);
+    }
 }
