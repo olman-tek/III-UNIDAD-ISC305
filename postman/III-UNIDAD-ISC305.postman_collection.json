@@ -11,6 +11,9 @@
     {
       "name": "Actualizar Personas",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "PUT",
         "header": [
           {
@@ -20,7 +23,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n \"dni\": \"0000000000001\",\r\n \"nombre\": \"Ana María López\",\r\n \"fecha_nacimiento\": \"2000-05-15\"\r\n}",
+          "raw": "{\r\n \"dni\": \"0000000000002\",\r\n \"nombre\": \"Ana Leticia López\",\r\n \"fecha_nacimiento\": \"2000-05-15\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -47,8 +50,52 @@
       "response": []
     },
     {
+      "name": "Actualizar Personas 2",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"dni\": \"0000000000001\",\r\n \"nombre\": \"Katarina Yoo Blue\",\r\n \"fecha_nacimiento\": \"2000-04-14\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/personas/2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "personas",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Crear Personas",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "POST",
         "header": [
           {
@@ -58,7 +105,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"dni\": \"0000000000001\",\r\n  \"nombre\": \"Ana López\",\r\n  \"fecha_nacimiento\": \"2000-05-15\"\r\n}",
+          "raw": "{\r\n  \"dni\": \"0000000000001\",\r\n  \"nombre\": \"Karina Yoo\",\r\n  \"fecha_nacimiento\": \"2000-04-14\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -84,8 +131,145 @@
       "response": []
     },
     {
+      "name": "Crear Personas 2",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"dni\": \"0000000000001\",\r\n  \"nombre\": \"Karina Yoo\",\r\n  \"fecha_nacimiento\": \"2000-04-14\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/personas",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "personas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login Personas",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"12345678\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login Personas 2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"usuario2\",\r\n  \"password\": \"12345678\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Eliminar Personas",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "DELETE",
         "header": [
           {
@@ -95,7 +279,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"dni\": \"0000000000001\",\r\n  \"nombre\": \"Ana López\",\r\n  \"fecha_nacimiento\": \"2000-05-15\"\r\n}",
+          "raw": "",
           "options": {
             "raw": {
               "language": "json"
@@ -122,8 +306,52 @@
       "response": []
     },
     {
+      "name": "Eliminar Personas 2",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/personas/2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "personas",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Listar Personas",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "GET",
         "header": [
           {
@@ -141,7 +369,47 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/personas/",
+          "raw": "http://127.0.0.1:8000/api/personas",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "personas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Papelera Personas",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/personas/papelera",
           "protocol": "http",
           "host": [
             "127",
@@ -153,7 +421,49 @@
           "path": [
             "api",
             "personas",
-            ""
+            "papelera"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Restaurar Personas",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/personas/2/restaurar",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "personas",
+            "2",
+            "restaurar"
           ]
         }
       },
