@@ -12,8 +12,4 @@ class Perfil extends ModelBase
         return $this->belongsTo(Persona::class, 'persona_id');
     }
 
-    public function perfil()
-    {
-        return $this->hasOne(Perfil::class, 'persona_id');
-    }
 }
