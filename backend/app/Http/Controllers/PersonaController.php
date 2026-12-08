@@ -18,7 +18,9 @@ class PersonaController extends Controller
 
     public function show(int $id)
     {
-        $persona = Persona::findOrFail($id);
+        $persona = Persona::with([
+            'perfil', 'telefonos', 'cursos',
+        ])->findOrFail($id);
 
         return response()->json($persona, 200);
     }
@@ -85,4 +87,5 @@ class PersonaController extends Controller
 
         return response()->json($persona);
     }
+
 }
