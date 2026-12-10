@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "3f179ac8-3e1f-4a2d-8b75-0e9ad0d30471",
+    "name": "ISC305 · Autenticación y CRUD",
+    "description": "Ejecuta Login para guardar un token Sanctum de dos horas. Las rutas de negocio requieren Bearer y están limitadas a 60 solicitudes por minuto. Login está limitado a 6 por minuto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "email", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "departamento_id", "value": "1" },
+    { "key": "persona_id", "value": "1" },
+    { "key": "q", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/login",
+            "description": "Configura email y password en el entorno activo de Postman. No guardes credenciales productivas en la colección."
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) {", "  const body = pm.response.json();", "  if (body.access_token) { pm.environment.set('token', body.access_token); }", "}"] } }]
+        },
+        {
+          "name": "Me",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/me" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/logout", "description": "Revoca únicamente el token usado por esta solicitud." },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.environment.unset('token'); }"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Departamentos",
+      "description": "El nombre es único. El borrado es suave y se bloquea mientras existan personas activas.",
+      "item": [
+        { "name": "Listar y buscar", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/departamentos?q={{q}}&per_page=15&fecha_desde=&fecha_hasta=" } },
+        { "name": "Papelera", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/departamentos/papelera?q={{q}}&per_page=15" } },
+        { "name": "Ver detalle", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/departamentos/{{departamento_id}}" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Choluteca\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/departamentos" } },
+        { "name": "Actualizar", "request": { "method": "PUT", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Choluteca\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/departamentos/{{departamento_id}}" } },
+        { "name": "Eliminar suavemente", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/departamentos/{{departamento_id}}", "description": "Respuesta 204. Si el departamento tiene personas activas, devuelve 422." } },
+        { "name": "Restaurar", "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/departamentos/{{departamento_id}}/restaurar" } }
+      ]
+    },
+    {
+      "name": "Personas",
+      "description": "DNI único de máximo 13 caracteres. El departamento es obligatorio y debe estar activo.",
+      "item": [
+        { "name": "Listar, buscar y filtrar", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/personas?q={{q}}&departamento_id={{departamento_id}}&per_page=15" } },
+        { "name": "Papelera", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/personas/papelera?q={{q}}&departamento_id={{departamento_id}}&per_page=15" } },
+        { "name": "Ver detalle", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/personas/{{persona_id}}" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"dni\": \"0801000000001\",\n  \"nombre\": \"Persona de ejemplo\",\n  \"fecha_nacimiento\": \"2000-01-01\",\n  \"departamento_id\": {{departamento_id}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/personas" } },
+        { "name": "Actualizar", "request": { "method": "PUT", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"dni\": \"0801000000001\",\n  \"nombre\": \"Persona de ejemplo\",\n  \"fecha_nacimiento\": \"2000-01-01\",\n  \"departamento_id\": {{departamento_id}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/personas/{{persona_id}}" } },
+        { "name": "Eliminar suavemente", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/personas/{{persona_id}}", "description": "Respuesta 204." } },
+        { "name": "Restaurar", "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/personas/{{persona_id}}/restaurar", "description": "El departamento asociado debe estar activo y el DNI no puede estar duplicado." } }
+      ]
+    }
+  ]
+}
